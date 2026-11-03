@@ -111,41 +111,29 @@ export default function PanSearchForm({
     <form onSubmit={handleSubmit} noValidate className="card p-5 shadow-lg shadow-slate-900/5 sm:p-7" aria-label="IPO status search">
       <div className="grid gap-7 md:grid-cols-2 md:gap-8">
         <div className="space-y-6">
-          <fieldset disabled={loading}>
-            <StepLabel step={1} as="legend">
+          <div>
+            <StepLabel step={1} htmlFor="registrar-select">
               Registrar
             </StepLabel>
-            <div className="mt-2 grid grid-cols-1 gap-2 min-[420px]:grid-cols-2">
-              {registrars.map((r) => {
-                const selected = r.id === registrarId
-                return (
-                  <label
-                    key={r.id}
-                    className={`flex cursor-pointer items-center justify-center rounded-lg border px-3 py-2.5 text-center text-sm font-semibold transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-600 has-[:disabled]:cursor-not-allowed ${
-                      selected
-                        ? 'border-blue-600 bg-blue-50 text-blue-800 ring-1 ring-blue-600'
-                        : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="registrar"
-                      value={r.id}
-                      checked={selected}
-                      onChange={() => onRegistrarChange(r.id)}
-                      className="sr-only"
-                    />
-                    {r.name}
-                  </label>
-                )
-              })}
-            </div>
+            <select
+              id="registrar-select"
+              value={registrarId}
+              onChange={(e) => onRegistrarChange(e.target.value)}
+              disabled={loading}
+              className={SELECT_CLASS}
+            >
+              {registrars.map((r) => (
+                <option key={r.id} value={r.id}>
+                  {r.name}
+                </option>
+              ))}
+            </select>
             {import.meta.env.DEV && registrar && !registrar.browserDirect ? (
               <p className="mt-2 text-xs text-slate-500">
                 Local development: keep <code className="font-mono">npm run server</code> running for this registrar.
               </p>
             ) : null}
-          </fieldset>
+          </div>
 
           <div>
             <StepLabel step={2} htmlFor="ipo-select">
