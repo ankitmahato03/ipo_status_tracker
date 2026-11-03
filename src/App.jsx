@@ -3,6 +3,8 @@ import Header from './components/Header.jsx'
 import PanSearchForm from './components/PanSearchForm.jsx'
 import ErrorMessage from './components/ErrorMessage.jsx'
 import BulkResults from './components/BulkResults.jsx'
+import HomeGuide from './components/HomeGuide.jsx'
+import { FOOTER_LINKS } from './site/content.js'
 import { INITIAL_REGISTRAR_ID, REGISTRARS } from './config/ipos.js'
 import { useIpoList } from './hooks/useIpoList.js'
 import { checkPans } from './services/bulkCheck.js'
@@ -125,11 +127,22 @@ export default function App() {
         {results.length > 0 ? (
           <BulkResults results={results} ipoName={batch?.ipoName ?? 'Selected IPO'} running={running} onRetryFailed={handleRetryUnfinished} />
         ) : null}
+
+        <HomeGuide />
       </main>
       <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-5 text-xs text-slate-500 sm:flex-row sm:justify-between sm:px-6">
-          <p>Data comes directly from the selected registrar. Results are not stored.</p>
-          <p>Not affiliated with KFin Technologies or MUFG Intime.</p>
+        <div className="mx-auto max-w-6xl space-y-3 px-4 py-5 text-xs text-slate-500 sm:px-6">
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-2">
+            {FOOTER_LINKS.map((link) => (
+              <a key={link.path} href={link.path} className="hover:text-slate-900 hover:underline">
+                {link.label}
+              </a>
+            ))}
+          </nav>
+          <div className="flex flex-col gap-1 sm:flex-row sm:justify-between">
+            <p>Data comes directly from the selected registrar. Results are not stored.</p>
+            <p>Not affiliated with KFin Technologies or MUFG Intime.</p>
+          </div>
         </div>
       </footer>
     </div>

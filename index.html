@@ -1,14 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="no-referrer" />
-    <meta name="description" content="Check your IPO application status using your PAN." />
-    <title>IPO Application Status Checker</title>
+    <!--seo-head-->
   </head>
   <body class="bg-white">
-    <div id="root"></div>
+    <div id="root">
+      <!-- Shown until the app loads (and to crawlers that don't run JavaScript); React replaces it. -->
+      <main style="max-width: 48rem; margin: 0 auto; padding: 2rem 1rem; font-family: system-ui, sans-serif">
+        <h1>IPO Allotment Status Check by PAN</h1>
+        <p>
+          Check IPO allotment status by PAN for IPOs handled by KFin Technologies (KFintech) and MUFG Intime India
+          (formerly Link Intime). Choose the registrar, pick the IPO, enter up to 50 PANs and see allotted shares.
+        </p>
+        <p>
+          <a href="/kfintech-ipo-allotment-status/">KFintech IPO allotment status</a> ·
+          <a href="/mufg-intime-ipo-allotment-status/">MUFG Intime (Link Intime) IPO allotment status</a> ·
+          <a href="/how-to-check-ipo-allotment-status/">How to check IPO allotment</a> ·
+          <a href="/faq/">FAQ</a>
+        </p>
+        <noscript><p>This checker needs JavaScript. Please enable it to check your IPO allotment status.</p></noscript>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

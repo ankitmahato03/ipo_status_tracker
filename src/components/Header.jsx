@@ -15,8 +15,10 @@ export default function Header() {
             <ShieldCheck className="h-6 w-6" aria-hidden="true" />
           </div>
           <div>
-            <h1 className="text-xl font-bold tracking-tight sm:text-3xl">IPO Application Status Checker</h1>
-            <p className="mt-0.5 text-sm text-blue-100 sm:text-base">Check your IPO application status using your PAN.</p>
+            <h1 className="text-xl font-bold tracking-tight sm:text-3xl">IPO Allotment Status Check by PAN</h1>
+            <p className="mt-0.5 text-sm text-blue-100 sm:text-base">
+              For KFintech and MUFG Intime (Link Intime) IPOs. One PAN or up to 50 at once.
+            </p>
           </div>
         </div>
         <ul className="mt-6 flex flex-wrap gap-2">

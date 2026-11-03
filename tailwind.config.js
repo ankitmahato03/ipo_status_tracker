@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{js,jsx}'],
+  content: ['./index.html', './site/**/*.html', './src/**/*.{js,jsx}', './scripts/vite-plugin-site.js'],
   theme: {
     extend: {
       fontFamily: {

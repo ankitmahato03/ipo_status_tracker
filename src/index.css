@@ -30,4 +30,64 @@
   .card {
     @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
   }
+
+  /* Long-form text on the content pages (site/) and the home page guide. */
+  .article h1 {
+    @apply text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl;
+  }
+
+  .article h2 {
+    @apply mt-10 text-xl font-bold text-slate-900;
+  }
+
+  .article h3 {
+    @apply mt-6 text-base font-semibold text-slate-900;
+  }
+
+  .article p,
+  .article ul,
+  .article ol {
+    @apply mt-3 leading-relaxed text-slate-700;
+  }
+
+  .article ul {
+    @apply list-disc space-y-1.5 pl-5;
+  }
+
+  .article ol {
+    @apply list-decimal space-y-1.5 pl-5;
+  }
+
+  .article a {
+    @apply font-medium text-blue-700 underline underline-offset-2 hover:text-blue-900;
+  }
+
+  .article a.btn-primary {
+    @apply text-white no-underline hover:text-white;
+  }
+
+  .article table {
+    @apply mt-4 w-full border-collapse text-left text-sm;
+  }
+
+  .article th,
+  .article td {
+    @apply border border-slate-200 px-3 py-2 align-top;
+  }
+
+  .article th {
+    @apply bg-slate-50 font-semibold text-slate-900;
+  }
+
+  .faq-item {
+    @apply border-b border-slate-200 py-4;
+  }
+
+  .faq-item summary {
+    @apply cursor-pointer font-semibold text-slate-900;
+  }
+
+  .faq-item p {
+    @apply mt-2;
+  }
 }

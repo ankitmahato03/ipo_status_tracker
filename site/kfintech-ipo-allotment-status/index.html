@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--seo-head-->
+    <script type="module" src="/src/site/page.js"></script>
+  </head>
+  <body class="bg-slate-50/60">
+    <!--site-header-->
+    <main class="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
+      <article class="article card p-5 sm:p-8">
+        <h1>KFintech IPO Allotment Status Check by PAN</h1>
+        <p>
+          KFin Technologies (KFintech, formerly Karvy Fintech) is one of India’s two largest IPO registrars. If your IPO’s
+          registrar is KFintech, you can check its allotment status by PAN here, for one PAN or up to 50 at once.
+        </p>
+        <p><a href="/" class="btn-primary">Check KFintech allotment status</a></p>
+
+        <h2>How to check KFintech IPO allotment status</h2>
+        <ol>
+          <li>Open the <a href="/">allotment status checker</a> and choose <strong>KFin Technologies</strong> as the registrar.</li>
+          <li>Select the IPO from the list. KFintech’s current IPOs load automatically.</li>
+          <li>Enter your PAN (format <code>ABCDE1234F</code>). To check the whole family, paste several PANs, one per line.</li>
+          <li>Press <strong>Check status</strong>. Each PAN shows the shares applied for and the shares allotted.</li>
+        </ol>
+
+        <h2>What the result shows</h2>
+        <table>
+          <thead>
+            <tr><th scope="col">Field</th><th scope="col">Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Application number</td><td>The number on your IPO application.</td></tr>
+            <tr><td>Name</td><td>The applicant’s name as the registrar has it.</td></tr>
+            <tr><td>Category</td><td>Retail, HNI, employee, shareholder and so on.</td></tr>
+            <tr><td>Shares applied</td><td>How many shares you bid for.</td></tr>
+            <tr><td>Shares allotted</td><td>How many you received. Zero means not allotted.</td></tr>
+            <tr><td>DP / client ID</td><td>The demat account the shares go to (masked).</td></tr>
+          </tbody>
+        </table>
+
+        <h2>When is KFintech allotment status available?</h2>
+        <p>
+          Under SEBI’s T+3 listing timeline, the basis of allotment is normally finalised one working day after the issue
+          closes. KFintech publishes the status shortly after, so check on the evening of allotment day or the next morning.
+          Shares are credited to demat accounts on T+2 and the stock lists on T+3.
+        </p>
+
+        <h2>“No record found” for a KFintech IPO?</h2>
+        <ul>
+          <li>Allotment may not be finalised yet. Try again after allotment day.</li>
+          <li>The IPO may use a different registrar. Try the <a href="/mufg-intime-ipo-allotment-status/">MUFG Intime checker</a>.</li>
+          <li>Make sure the PAN is the one used on the application.</li>
+          <li>Applications with an unapproved UPI mandate or that were rejected may not appear.</li>
+        </ul>
+        <p>More answers in the <a href="/faq/">IPO allotment FAQ</a>.</p>
+
+        <h2>Not the official KFintech website</h2>
+        <p>
+          This is an independent tool that fetches results from KFintech’s public status service. It is not affiliated
+          with KFin Technologies Limited. For disputes or corrections, contact KFintech’s investor services with your
+          application number. See the <a href="/disclaimer/">disclaimer</a>.
+        </p>
+      </article>
+    </main>
+    <!--site-footer-->
+  </body>
+</html>

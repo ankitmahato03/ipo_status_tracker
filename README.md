@@ -141,6 +141,7 @@ put in a `VITE_` variable.
 | Variable | Default | Purpose |
 |---|---|---|
 | `VITE_REGISTRAR` | `kfintech` | Registrar selected on load: `kfintech` or `mufg` |
+| `VITE_SITE_URL` | `DEFAULT_SITE_URL` in [src/site/content.js](src/site/content.js) | Public address used in canonical URLs, `sitemap.xml` and `robots.txt` |
 | `VITE_IPO_API_MODE` | `direct` | `direct`: the browser calls registrars that allow it (KFintech). `proxy`: everything goes through the Express proxy. MUFG Intime always uses the proxy. |
 | `VITE_IPO_API_URL` | KFintech URL above | KFintech direct-mode endpoint (must be `https://`) |
 | `VITE_IPO_PROXY_URL` | `/api/ipo-status` | Proxy status endpoint |
@@ -261,5 +262,15 @@ src/
   utils/panValidation.js     PAN normalisation and format validation
   utils/formatters.js        Field labels, masking, allotment status, CSV
   components/                Header, PanSearchForm, BulkResults, ResultsSection, ResultsTable,
-                             ResultCard, StatusBadge, LoadingState, ErrorMessage
+                             ResultCard, StatusBadge, LoadingState, ErrorMessage, HomeGuide
+  site/content.js            Page list, titles/descriptions, nav links and FAQs (SEO source of truth)
+site/                        Static content pages (registrar guides, how-to, FAQ, about, privacy, disclaimer, 404)
+scripts/vite-plugin-site.js  Multi-page build: <head> tags, JSON-LD, shared header/footer, sitemap.xml, robots.txt
 ```
+
+## SEO pages
+
+Every page is listed in [src/site/content.js](src/site/content.js) with its URL, title and description. To add one,
+create `site/<slug>/index.html` (copy an existing page; keep the `<!--seo-head-->`, `<!--site-header-->` and
+`<!--site-footer-->` placeholders) and add an entry to `PAGES`. The build fills in the `<head>` and adds the page
+to `sitemap.xml`. Unknown URLs return a real 404 (`site/404.html`), configured in `staticwebapp.config.json`.
