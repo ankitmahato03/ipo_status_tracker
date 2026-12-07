@@ -1,14 +1,20 @@
-// Host-independent proxy logic, shared by the Express server (server/index.js)
-// and the Azure Functions API (api/). Each host only parses the HTTP request and
-// sends back the { status, body } this returns.
-import { DEFAULT_REGISTRAR_ID, getRegistrar } from './index.js'
+// Server-side /api logic, run by the Vite plugin in scripts/vite-plugin-api.js
+// (dev server and `npm start`). It only returns { status, body }; the plugin
+// handles the HTTP side.
+import { CLIENT_ID_REGEX, DEFAULT_REGISTRAR_ID, getRegistrar } from './index.js'
 import { IpoApiError } from './errors.js'
 
 const PAN_REGEX = /^[A-Z]{5}[0-9]{4}[A-Z]$/
-const CLIENT_ID_REGEX = /^\d{1,20}$/
 
 // Upstream URL env var per registrar id; unset means the adapter's defaultUrl.
-const UPSTREAM_ENV = { kfintech: 'KFIN_API_URL', mufg: 'MUFG_API_URL' }
+const UPSTREAM_ENV = {
+  kfintech: 'KFIN_API_URL',
+  mufg: 'MUFG_API_URL',
+  bigshare: 'BIGSHARE_API_URL',
+  maashitla: 'MAASHITLA_API_URL',
+  skyline: 'SKYLINE_API_URL',
+  purva: 'PURVA_API_URL',
+}
 
 export function readUpstreamUrls(env = process.env) {
   const urls = {}
@@ -47,6 +53,7 @@ export async function handleStatus(body, env = process.env) {
   if (!registrar || !PAN_REGEX.test(pan) || !CLIENT_ID_REGEX.test(clientId)) {
     return { status: 400, body: { error: 'Invalid registrar, PAN or IPO identifier', kind: 'validation' } }
   }
+  if (registrar.manual) return { status: 400, body: { error: registrar.manual, kind: 'unsupported' } }
   try {
     return { status: 200, body: { data: await registrar.query({ pan, clientId }, upstream(registrar, env)) } }
   } catch (err) {
@@ -76,7 +83,7 @@ function ipoListResult({ data, at }) {
 export async function handleIpos(registrarId, env = process.env, now = Date.now) {
   const registrar = getRegistrar(String(registrarId ?? ''))
   if (!registrar) return { status: 400, body: { error: 'Unknown registrar', kind: 'validation' } }
-  if (!registrar.listIpos) return { status: 200, body: { data: registrar.ipos } }
+  if (!registrar.listIpos || registrar.manual) return { status: 200, body: { data: registrar.ipos } }
 
   const cached = ipoListCache.get(registrar.id)
   if (cached && now() - cached.at < ipoListCacheMs(env)) return ipoListResult(cached)

@@ -9,6 +9,7 @@ const TITLES = {
   malformed: 'Unexpected response',
   config: 'Configuration error',
   registrar: 'Registrar message',
+  unsupported: 'Check on the registrar’s website',
 }
 
 export default function ErrorMessage({ error, onRetry }) {

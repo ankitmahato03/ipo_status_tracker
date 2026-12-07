@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Loader2, Lock, RefreshCw, RotateCcw, Search, Sparkles, Square, X } from 'lucide-react'
+import { ExternalLink, Info, Loader2, Lock, RefreshCw, RotateCcw, Search, Sparkles, Square, X } from 'lucide-react'
 import { MAX_BULK_PANS, parsePanList } from '../utils/panValidation.js'
 
 const SELECT_CLASS =
@@ -33,7 +33,9 @@ function IpoListStatus({ ipoList, disabled }) {
         )}
         {loading
           ? 'Checking the registrar for new IPOs…'
-          : source === 'live'
+          : source === 'live' && ipos.length === 0
+            ? `No open IPOs at this registrar right now · checked ${formatTime(updatedAt)}`
+            : source === 'live'
             ? `${count} · live list, updated ${formatTime(updatedAt)}`
             : `${count} · saved list (live list unavailable)`}
       </span>
@@ -66,6 +68,23 @@ function NewIposNotice({ names, onDismiss }) {
   )
 }
 
+// Registrars whose lookups can't be automated (CAPTCHA, or they block other
+// sites): explain why and link to the registrar's own page.
+function ManualNotice({ registrar }) {
+  return (
+    <div role="note" className="flex gap-3 rounded-lg bg-amber-50 p-4 text-sm text-amber-950 ring-1 ring-amber-200">
+      <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+      <div className="space-y-3">
+        <p>{registrar.manual}</p>
+        <a href={registrar.officialUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+          Open {registrar.name}
+          <ExternalLink className="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  )
+}
+
 export default function PanSearchForm({
   panText,
   onPanTextChange,
@@ -94,7 +113,8 @@ export default function PanSearchForm({
         : invalid.length > 0
           ? `Fix or remove ${invalid.length} invalid ${invalid.length === 1 ? 'entry' : 'entries'}: ${invalid.slice(0, 5).join(', ')}${invalid.length > 5 ? ', …' : ''}`
           : ''
-  const canSubmit = valid.length > 0 && !tooMany && invalid.length === 0 && Boolean(ipoId) && !loading
+  const manual = Boolean(registrar?.manual)
+  const canSubmit = !manual && valid.length > 0 && !tooMany && invalid.length === 0 && Boolean(ipoId) && !loading
 
   function handleSubmit(event) {
     event.preventDefault()
@@ -124,17 +144,15 @@ export default function PanSearchForm({
             >
               {registrars.map((r) => (
                 <option key={r.id} value={r.id}>
-                  {r.name}
+                  {r.manual ? `${r.name} (check on registrar’s site)` : r.name}
                 </option>
               ))}
             </select>
-            {import.meta.env.DEV && registrar && !registrar.browserDirect ? (
-              <p className="mt-2 text-xs text-slate-500">
-                Local development: keep <code className="font-mono">npm run server</code> running for this registrar.
-              </p>
-            ) : null}
           </div>
 
+          {manual ? (
+            <ManualNotice registrar={registrar} />
+          ) : (
           <div>
             <StepLabel step={2} htmlFor="ipo-select">
               IPO
@@ -157,6 +175,7 @@ export default function PanSearchForm({
             <IpoListStatus ipoList={ipoList} disabled={loading} />
             <NewIposNotice names={ipoList.added} onDismiss={ipoList.dismissAdded} />
           </div>
+          )}
         </div>
 
         <div>

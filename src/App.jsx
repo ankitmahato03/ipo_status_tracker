@@ -141,7 +141,7 @@ export default function App() {
           </nav>
           <div className="flex flex-col gap-1 sm:flex-row sm:justify-between">
             <p>Data comes directly from the selected registrar. Results are not stored.</p>
-            <p>Not affiliated with KFin Technologies or MUFG Intime.</p>
+            <p>Not affiliated with any registrar, SEBI or stock exchange.</p>
           </div>
         </div>
       </footer>

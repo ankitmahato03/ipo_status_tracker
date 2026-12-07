@@ -9,7 +9,10 @@ export default function HomeGuide() {
         How to check IPO allotment status by PAN
       </h2>
       <ol>
-        <li>Choose the IPO’s registrar: KFin Technologies or MUFG Intime (formerly Link Intime).</li>
+        <li>
+          Choose the IPO’s registrar: KFin Technologies, MUFG Intime (formerly Link Intime), Bigshare, Maashitla, Skyline,
+          Cameo or Purva. Bigshare and Cameo don’t allow outside lookups, so the page links to their own sites.
+        </li>
         <li>Select the IPO. The lists load live from the registrars, so new IPOs appear automatically.</li>
         <li>Enter your PAN, or paste up to 50 PANs to check the whole family at once.</li>
         <li>Press Check status to see shares applied for and allotted for each PAN.</li>

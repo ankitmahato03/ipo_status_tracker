@@ -17,7 +17,7 @@ export default function Header() {
           <div>
             <h1 className="text-xl font-bold tracking-tight sm:text-3xl">IPO Allotment Status Check by PAN</h1>
             <p className="mt-0.5 text-sm text-blue-100 sm:text-base">
-              For KFintech and MUFG Intime (Link Intime) IPOs. One PAN or up to 50 at once.
+              For KFintech, MUFG Intime (Link Intime), Maashitla, Skyline and Purva IPOs. One PAN or up to 50 at once.
             </p>
           </div>
         </div>

@@ -6,11 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "start": "vite preview",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest",
-    "server": "node server/index.js",
-    "sync:api": "node scripts/sync-api.mjs"
+    "test:watch": "vitest"
   },
   "dependencies": {
     "lucide-react": "^0.460.0",
@@ -20,9 +19,6 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.3",
     "autoprefixer": "^10.4.20",
-    "dotenv": "^16.4.5",
-    "express": "^4.21.1",
-    "express-rate-limit": "^7.4.1",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.14",
     "vite": "^5.4.10",

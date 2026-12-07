@@ -1,11 +1,12 @@
 import { isValidPanFormat, normalizePan } from '../utils/panValidation.js'
-import { DEFAULT_REGISTRAR_ID, getRegistrar } from '../registrars/index.js'
+import { CLIENT_ID_REGEX, DEFAULT_REGISTRAR_ID, getRegistrar } from '../registrars/index.js'
 import { IpoApiError, errorForStatus } from '../registrars/errors.js'
 import { DEFAULT_API_URL, extractRecords, parseResponseText } from '../registrars/kfintech.js'
 
 // Registrar contracts live in src/registrars/. This module picks the route:
-// "direct" calls the registrar from the browser (only for registrars that allow
-// it); everything else goes through the Express proxy in /server.
+// "proxy" (default) sends every lookup to this app's own /api routes (served by
+// scripts/vite-plugin-api.js); "direct" calls registrars that allow it straight
+// from the browser and sends the rest to /api.
 export { IpoApiError, extractRecords, parseResponseText }
 export { DEFAULT_API_URL }
 export const DEFAULT_PROXY_URL = '/api/ipo-status'
@@ -14,11 +15,11 @@ export const DEFAULT_TIMEOUT_MS = 20000
 
 // Local-setup hints only make sense in `npm run dev`, not on the deployed site.
 const NETWORK_ERROR_MESSAGE = import.meta.env?.DEV
-  ? 'Could not reach the IPO status service. Check your internet connection. If this keeps happening, the service may not allow requests from this site (CORS), or the proxy (npm run server) is not running; see the README.'
+  ? 'Could not reach the IPO status service. Check your internet connection. In direct mode, the registrar may not allow requests from this site (CORS); see the README.'
   : 'Could not reach the IPO status service. Check your internet connection and try again in a moment.'
 
 export function readApiConfig(env = import.meta.env ?? {}) {
-  const mode = env.VITE_IPO_API_MODE === 'proxy' ? 'proxy' : 'direct'
+  const mode = env.VITE_IPO_API_MODE === 'direct' ? 'direct' : 'proxy'
   const proxyUrl = env.VITE_IPO_PROXY_URL || DEFAULT_PROXY_URL
   const url = mode === 'proxy' ? proxyUrl : env.VITE_IPO_API_URL || DEFAULT_API_URL
   const timeout = Number(env.VITE_IPO_API_TIMEOUT_MS)
@@ -107,14 +108,17 @@ export async function fetchIpoStatus({ pan, clientId, registrar: registrarId }, 
   if (!isValidPanFormat(normalizedPan)) {
     throw new IpoApiError('validation', 'Enter a PAN in the format ABCDE1234F.')
   }
-  if (!/^\d+$/.test(String(clientId ?? ''))) {
+  if (registrar.manual) throw new IpoApiError('unsupported', registrar.manual)
+  if (!CLIENT_ID_REGEX.test(String(clientId ?? ''))) {
     throw new IpoApiError('validation', 'Select an IPO to check.')
   }
 
   const query = { pan: normalizedPan, clientId: String(clientId) }
   return withTimeout(cfg, signal, async (requestSignal) => {
     if (!usesProxy(cfg, registrar)) {
-      return registrar.query(query, { url: cfg.url, fetch: doFetch, signal: requestSignal })
+      // VITE_IPO_API_URL (cfg.url in direct mode) overrides KFintech's endpoint only.
+      const url = registrar.id === 'kfintech' ? cfg.url : registrar.defaultUrl
+      return registrar.query(query, { url, fetch: doFetch, signal: requestSignal })
     }
     const proxyUrl = cfg.proxyUrl ?? (cfg.mode === 'proxy' ? cfg.url : DEFAULT_PROXY_URL)
     const [url, init] = buildProxyRequest(proxyUrl, { registrar: registrar.id, ...query })
@@ -129,7 +133,7 @@ export async function fetchIpoStatus({ pan, clientId, registrar: registrarId }, 
 export async function fetchIpoList(registrarId, { signal, fetchImpl, config } = {}) {
   const cfg = config ?? readApiConfig()
   const registrar = resolveRegistrar(registrarId)
-  if (!registrar.listIpos) return null
+  if (!registrar.listIpos || registrar.manual) return null
   const doFetch = fetchImpl ?? globalThis.fetch.bind(globalThis)
   const url = `${cfg.ipoListUrl ?? DEFAULT_IPO_LIST_URL}?registrar=${encodeURIComponent(registrar.id)}`
   return withTimeout(cfg, signal, async (requestSignal) =>

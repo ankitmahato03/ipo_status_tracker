@@ -33,7 +33,8 @@ export function useIpoList(registrarId) {
     fetchIpoList(id, { signal: controller.signal })
       .then((live) => {
         if (controller.signal.aborted) return
-        if (!live?.length) return setState((prev) => ({ ...prev, loading: false }))
+        // null: this registrar has no live list. [] is a real answer (no open IPOs).
+        if (!Array.isArray(live)) return setState((prev) => ({ ...prev, loading: false }))
         setState((prev) => {
           const known = new Set(prev.ipos.map((ipo) => ipo.clientId))
           const added = prev.source === 'live' ? live.filter((ipo) => !known.has(ipo.clientId)).map((ipo) => ipo.name) : []

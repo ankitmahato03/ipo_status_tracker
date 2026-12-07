@@ -14,9 +14,9 @@ export const PAGES = [
   {
     path: '/',
     file: 'index.html',
-    title: 'IPO Allotment Status Check by PAN – KFintech & MUFG Intime (Link Intime)',
+    title: 'IPO Allotment Status Check by PAN – KFintech, MUFG Intime, Maashitla, Skyline & More',
     description:
-      'Check IPO allotment status by PAN for KFintech and MUFG Intime (Link Intime) IPOs. Check up to 50 PANs at once, free, with live IPO lists. PANs are never stored.',
+      'Check IPO allotment status by PAN for KFintech, MUFG Intime (Link Intime), Maashitla, Skyline and Purva IPOs. Check up to 50 PANs at once, free, with live IPO lists. PANs are never stored.',
     priority: '1.0',
     changefreq: 'daily',
   },
@@ -76,7 +76,7 @@ export const PAGES = [
     path: '/disclaimer/',
     file: 'site/disclaimer/index.html',
     title: 'Disclaimer – IPO Allotment Status Checker',
-    description: 'This site is not affiliated with KFin Technologies, MUFG Intime, SEBI or any stock exchange. Always confirm allotment with the registrar.',
+    description: 'This site is not affiliated with any IPO registrar, SEBI or any stock exchange. Always confirm allotment with the registrar.',
     priority: '0.3',
     changefreq: 'yearly',
   },
@@ -110,11 +110,11 @@ export const FOOTER_LINKS = [
 export const HOME_FAQ = [
   {
     q: 'How do I check IPO allotment status by PAN?',
-    a: 'Choose the registrar of the IPO (KFintech or MUFG Intime), pick the IPO from the list, enter your PAN and press Check status. You can paste up to 50 PANs, one per line, to check a whole family at once.',
+    a: 'Choose the registrar of the IPO (KFintech, MUFG Intime, Maashitla, Skyline or Purva), pick the IPO from the list, enter your PAN and press Check status. You can paste up to 50 PANs, one per line, to check a whole family at once.',
   },
   {
     q: 'Which registrar handles my IPO?',
-    a: 'Every IPO has one registrar, named in its offer document (RHP) and on the exchange IPO page. Most mainboard and SME IPOs in India are handled by KFin Technologies or MUFG Intime India (formerly Link Intime). If the IPO is not in one list, switch the registrar and look in the other.',
+    a: 'Every IPO has one registrar, named in its offer document (RHP) and on the exchange IPO page. Most are handled by KFin Technologies, MUFG Intime India (formerly Link Intime) or Bigshare, and many SME IPOs by Maashitla, Skyline, Cameo or Purva. If the IPO is not in one list, switch the registrar and look again.',
   },
   {
     q: 'When is IPO allotment status available?',
@@ -130,7 +130,7 @@ export const HOME_FAQ = [
   },
   {
     q: 'Is this the official registrar website?',
-    a: 'No. This is an independent, free tool that fetches results from the registrars’ public status services. It is not affiliated with KFin Technologies, MUFG Intime, SEBI or any stock exchange. Always treat the registrar as the final word.',
+    a: 'No. This is an independent, free tool that fetches results from the registrars’ public status services. It is not affiliated with any registrar, SEBI or any stock exchange. Always treat the registrar as the final word.',
   },
 ]
 
@@ -160,7 +160,7 @@ export const FAQ_PAGE_FAQ = [
   },
   {
     q: 'Can I check SME IPO allotment status?',
-    a: 'Yes, as long as the SME IPO’s registrar is KFintech or MUFG Intime and the IPO appears in that registrar’s list. Other registrars, such as Bigshare or Skyline, are not supported yet.',
+    a: 'Yes, for SME IPOs handled by KFintech, MUFG Intime, Maashitla, Skyline or Purva, as long as the IPO appears in that registrar’s list. Bigshare and Cameo don’t allow outside lookups (Cameo asks for a CAPTCHA), so for them the site links to the registrar’s own page.',
   },
   {
     q: 'Can I check allotment with an application number or DP ID instead of PAN?',

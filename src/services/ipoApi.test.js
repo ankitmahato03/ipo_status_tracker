@@ -65,14 +65,14 @@ describe('parseResponseText', () => {
 })
 
 describe('readApiConfig', () => {
-  it('defaults to direct mode against the KFintech endpoint', () => {
-    const cfg = readApiConfig({})
-    expect(cfg.mode).toBe('direct')
-    expect(cfg.url).toMatch(/^https:\/\/0uz601ms56\.execute-api/)
+  it('defaults to the app’s own /api', () => {
+    expect(readApiConfig({})).toMatchObject({ mode: 'proxy', url: '/api/ipo-status' })
   })
 
-  it('switches to proxy mode', () => {
-    expect(readApiConfig({ VITE_IPO_API_MODE: 'proxy' })).toMatchObject({ mode: 'proxy', url: '/api/ipo-status' })
+  it('switches to direct mode against the KFintech endpoint', () => {
+    const cfg = readApiConfig({ VITE_IPO_API_MODE: 'direct' })
+    expect(cfg.mode).toBe('direct')
+    expect(cfg.url).toMatch(/^https:\/\/0uz601ms56\.execute-api/)
   })
 })
 
@@ -117,6 +117,21 @@ describe('routing by registrar', () => {
     await expect(fetchIpoStatus({ ...QUERY, registrar: 'nope' }, { fetchImpl: mockFetch(200, {}), config: DIRECT })).rejects.toMatchObject({
       kind: 'config',
     })
+  })
+
+  it('accepts slug IPO ids (Maashitla) and calls Maashitla directly in direct mode', async () => {
+    const fetchImpl = mockFetch(200, { name: 'JANE DOE', shares_applied: '1200', shares_allotted: '0' })
+    const records = await fetchIpoStatus({ pan: 'ABCDE1234F', clientId: 'acme-ltd', registrar: 'maashitla' }, { fetchImpl, config: DIRECT })
+    expect(records).toEqual([{ Name: 'JANE DOE', App_Shares: '1200', All_Shares: '0' }])
+    expect(fetchImpl.mock.calls[0][0]).toMatch(/\/prod\/check\/acme-ltd\?pan=ABCDE1234F$/)
+  })
+
+  it('never sends lookups for manual registrars (Bigshare, Cameo)', async () => {
+    for (const registrar of ['bigshare', 'cameo']) {
+      const fetchImpl = mockFetch(200, {})
+      await expect(fetchIpoStatus({ ...QUERY, registrar }, { fetchImpl, config: DIRECT })).rejects.toMatchObject({ kind: 'unsupported' })
+      expect(fetchImpl).not.toHaveBeenCalled()
+    }
   })
 })
 

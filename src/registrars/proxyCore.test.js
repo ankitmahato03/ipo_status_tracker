@@ -1,7 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs'
-import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { SOURCE_DIR, TARGET_DIR, sharedFiles } from '../../scripts/sync-api.mjs'
 import { clearIpoListCache, handleIpos, handleStatus, readUpstreamUrls } from './proxyCore.js'
 
 const KFIN_URL = 'https://kfin.test/query?type=pan'
@@ -19,11 +16,21 @@ describe('handleStatus', () => {
     for (const body of [
       { registrar: 'nope', pan: 'ABCDE1234F', clientId: '1' },
       { pan: 'bad', clientId: '1' },
-      { pan: 'ABCDE1234F', clientId: 'x' },
+      { pan: 'ABCDE1234F', clientId: 'x y' },
+      { pan: 'ABCDE1234F', clientId: '../etc' },
       null,
     ]) {
       expect(await handleStatus(body, {})).toMatchObject({ status: 400, body: { kind: 'validation' } })
     }
+  })
+
+  it('refuses manual registrars without calling them', async () => {
+    const fetch = stubFetch(200, {})
+    expect(await handleStatus({ registrar: 'cameo', pan: 'ABCDE1234F', clientId: '1' }, {})).toMatchObject({
+      status: 400,
+      body: { kind: 'unsupported' },
+    })
+    expect(fetch).not.toHaveBeenCalled()
   })
 
   it('queries the registrar upstream and wraps records in { data }', async () => {
@@ -117,14 +124,5 @@ describe('readUpstreamUrls', () => {
   it('requires https', () => {
     expect(() => readUpstreamUrls({ MUFG_API_URL: 'http://insecure.test' })).toThrow(/https/)
     expect(readUpstreamUrls({ KFIN_API_URL: KFIN_URL })).toEqual({ kfintech: KFIN_URL })
-  })
-})
-
-describe('api/ copy of the registrar code', () => {
-  it('is in sync with src/registrars (run npm run sync:api)', () => {
-    expect(readdirSync(TARGET_DIR).sort()).toEqual(sharedFiles().sort())
-    for (const file of sharedFiles()) {
-      expect(readFileSync(join(TARGET_DIR, file), 'utf8'), file).toBe(readFileSync(join(SOURCE_DIR, file), 'utf8'))
-    }
   })
 })

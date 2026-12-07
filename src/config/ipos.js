@@ -1,15 +1,15 @@
-import { DEFAULT_REGISTRAR_ID, REGISTRARS, getRegistrar } from '../registrars/index.js'
+import { CLIENT_ID_REGEX, DEFAULT_REGISTRAR_ID, REGISTRARS, getRegistrar } from '../registrars/index.js'
 
 // Registrars answer per IPO: each request carries the IPO's client id. Each
-// adapter ships a fallback list; registrars with a live list (MUFG Intime)
-// replace it at runtime. Override a list with VITE_IPO_LIST_<REGISTRAR ID>,
+// adapter ships a fallback list; registrars with a live list replace it at
+// runtime. Override a list with VITE_IPO_LIST_<REGISTRAR ID>,
 // e.g. VITE_IPO_LIST_MUFG (VITE_IPO_LIST still works for KFintech).
 export function parseIpoList(json) {
   try {
     const list = JSON.parse(json)
     if (!Array.isArray(list)) return null
     const valid = list.filter(
-      (item) => item && /^\d+$/.test(String(item.clientId ?? '')) && typeof item.name === 'string' && item.name.trim(),
+      (item) => item && CLIENT_ID_REGEX.test(String(item.clientId ?? '')) && typeof item.name === 'string' && item.name.trim(),
     )
     return valid.length ? valid.map((item) => ({ clientId: String(item.clientId), name: item.name.trim() })) : null
   } catch {
